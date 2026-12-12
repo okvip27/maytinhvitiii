@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTO INVEST</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #080808;
+    padding: 20px 7%;
+    border-bottom: 1px solid #b89132;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e6bd55;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #e6bd55;
+}
+
+.hero {
+    padding: 65px 7%;
+    text-align: center;
+    background: linear-gradient(120deg, #181818, #30250d);
+}
+
+.hero h1 {
+    color: #e6bd55;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+h2 {
+    color: #e6bd55;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #1d1d1d;
+    border: 1px solid #55451f;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.card p {
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #e6bd55;
+    font-size: 23px;
+}
+
+.panel {
+    background: #1b1b1b;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 30px;
+    border: 1px solid #55451f;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    background: #292929;
+    border: 1px solid #66542a;
+    color: white;
+    border-radius: 6px;
+}
+
+button {
+    background: #d5aa43;
+    color: #111;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f0ca69;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #444;
+    text-align: left;
+}
+
+th {
+    color: #e6bd55;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.notice {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080808;
+    color: #999;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AUTO INVEST</div>
+    <nav>
+        <a href="#tongquan">Tổng quan</a>
+        <a href="#giao-dich">Giao dịch</a>
+        <a href="#thongke">Thống kê</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>AUTO INVEST</h1>
+    <p>
+        HỆ THỐNG MÔ PHỎNG QUẢN LÝ VỐN VÀ HOẠT ĐỘNG KINH DOANH XE<br>
+        Theo dõi vốn góp – doanh thu – chi phí – kết quả kinh doanh.
+    </p>
+</section>
+
+<main class="container">
+
+<section id="tongquan">
+    <h2>Tổng quan dự án mẫu</h2>
+
+    <div class="cards">
+        <div class="card">
+            <p>Tổng vốn góp</p>
+            <h3 id="von">0 đ</h3>
+        </div>
+
+        <div class="card">
+            <p>Tổng doanh thu</p>
+            <h3 id="doanhthu">0 đ</h3>
+        </div>
+
+        <div class="card">
+            <p>Tổng chi phí</p>
+            <h3 id="chiphi">0 đ</h3>
+        </div>
+
+        <div class="card">
+            <p>Kết quả trước thuế và dự phòng</p>
+            <h3 id="loinhuan">0 đ</h3>
+        </div>
+    </div>
+</section>
+
+<section class="panel" id="giao-dich">
+    <h2>Thêm giao dịch mô phỏng</h2>
+
+    <label>Loại giao dịch</label>
+    <select id="loai">
+        <option value="von">Vốn góp</option>
+        <option value="thu">Doanh thu</option>
+        <option value="chi">Chi phí</option>
+    </select>
+
+    <label>Tên người / nội dung</label>
+    <input id="ten" type="text" placeholder="Ví dụ: Thành viên A">
+
+    <label>Số tiền (VNĐ)</label>
+    <input id="tien" type="number" min="1" placeholder="Nhập số tiền">
+
+    <button onclick="themGiaoDich()">Thêm giao dịch</button>
+</section>
+
+<section class="panel">
+    <h2>Danh sách giao dịch</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Loại</th>
+                    <th>Nội dung</th>
+                    <th>Số tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="danhsach"></tbody>
+        </table>
+    </div>
+
+    <button onclick="xoaTatCa()" style="margin-top:20px">
+        Xóa dữ liệu mô phỏng
+    </button>
+</section>
+
+<section class="panel" id="thongke">
+    <h2>Thống kê vốn góp</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Thành viên</th>
+                    <th>Vốn góp</th>
+                    <th>Tỷ lệ vốn</th>
+                </tr>
+            </thead>
+            <tbody id="thanhvien"></tbody>
+        </table>
+    </div>
+</section>
+
+<p class="notice">
+    LƯU Ý: Đây là công cụ mô phỏng và ghi chép số liệu phục vụ học tập.
+    Dữ liệu do người dùng nhập, không phải dữ liệu tài chính đã xác minh.
+    Kết quả kinh doanh có thể âm hoặc dương; không có cam kết lợi nhuận.
+    Phiên bản này lưu dữ liệu trong bộ nhớ trình duyệt và chưa có máy chủ,
+    tài khoản đăng nhập hoặc đồng bộ giữa các thiết bị.
+</p>
+
+</main>
+
+<footer>
+    AUTO INVEST © 2026 | BẢNG ĐIỀU KHIỂN MÔ PHỎNG
+</footer>
+
+<script>
+let giaoDich = [];
+
+function dinhDang(tien) {
+    return Number(tien).toLocaleString("vi-VN") + " đ";
+}
+
+function capNhat() {
+    let von = 0;
+    let thu = 0;
+    let chi = 0;
+    let thanhVien = {};
+
+    giaoDich.forEach((gd) => {
+        if (gd.loai === "von") {
+            von += gd.tien;
+            thanhVien[gd.ten] =
+                (thanhVien[gd.ten] || 0) + gd.tien;
+        }
+
+        if (gd.loai === "thu") thu += gd.tien;
+        if (gd.loai === "chi") chi += gd.tien;
+    });
+
+    document.getElementById("von").innerText = dinhDang(von);
+    document.getElementById("doanhthu").innerText = dinhDang(thu);
+    document.getElementById("chiphi").innerText = dinhDang(chi);
+
+    let ketQua = thu - chi;
+    document.getElementById("loinhuan").innerText =
+        dinhDang(ketQua);
+
+    document.getElementById("loinhuan").style.color =
+        ketQua >= 0 ? "#e6bd55" : "#ff7777";
+
+    let ds = document.getElementById("danhsach");
+    ds.innerHTML = "";
+
+    giaoDich.forEach((gd, i) => {
+        let tenLoai = {
+            von: "Vốn góp",
+            thu: "Doanh thu",
+            chi: "Chi phí"
+        };
+
+        let tr = document.createElement("tr");
+
+        [tenLoai[gd.loai], gd.ten, dinhDang(gd.tien)]
+            .forEach((giaTri) => {
+                let td = document.createElement("td");
+                td.textContent = giaTri;
+                tr.appendChild(td);
+            });
+
+        let td = document.createElement("td");
+        let btn = document.createElement("button");
+        btn.textContent = "Xóa";
+        btn.onclick = () => {
+            giaoDich.splice(i, 1);
+            capNhat();
+        };
+
+        td.appendChild(btn);
+        tr.appendChild(td);
+        ds.appendChild(tr);
+    });
+
+    let bangTV = document.getElementById("thanhvien");
+    bangTV.innerHTML = "";
+
+    Object.keys(thanhVien).forEach((ten) => {
+        let tyLe = von > 0
+            ? (thanhVien[ten] / von * 100).toFixed(2)
+            : 0;
+
+        let tr = document.createElement("tr");
+
+        [ten, dinhDang(thanhVien[ten]), tyLe + "%"]
+            .forEach((giaTri) => {
+                let td = document.createElement("td");
+                td.textContent = giaTri;
+                tr.appendChild(td);
+            });
+
+        bangTV.appendChild(tr);
+    });
+}
+
+function themGiaoDich() {
+    let loai = document.getElementById("loai").value;
+    let ten = document.getElementById("ten").value.trim();
+    let tien = Number(document.getElementById("tien").value);
+
+    if (!ten || !Number.isFinite(tien) || tien <= 0) {
+        alert("Vui lòng nhập nội dung và số tiền hợp lệ!");
+        return;
+    }
+
+    giaoDich.push({loai, ten, tien});
+
+    document.getElementById("ten").value = "";
+    document.getElementById("tien").value = "";
+
+    capNhat();
+}
+
+function xoaTatCa() {
+    if (confirm("Bạn có chắc muốn xóa toàn bộ dữ liệu mô phỏng?")) {
+        giaoDich = [];
+        capNhat();
+    }
+}
+
+capNhat();
+</script>
+
+</body>
+</html>
